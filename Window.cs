@@ -74,10 +74,9 @@ class Bank : Form {
         t.Click+=delegate{action();};menu.Items.Add(t);
     }
     long feedStamp;
-    bool checkingIdentity,starting;
+    bool starting;
     readonly Timer quotaTimer=new Timer();
-    int misses;
-    DateTime nextIdentity=DateTime.MinValue;
+    readonly QuotaRefresh quota=new QuotaRefresh();
     readonly HashSet<string> writes=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     bool discover;
     readonly Stopwatch startup=Stopwatch.StartNew();
@@ -91,30 +90,31 @@ class Bank : Form {
         var timings=new {atUtc=DateTime.UtcNow.ToString("s"),login=login,firstPaintMs=firstFrame,cacheMs=cachedFrame,refreshMs=StartupMs()};
         ThreadPool.QueueUserWorkItem(delegate{try{Store.Save("startup.json",timings);}catch(Exception e){Store.Error(e);}});
     }
-    DateTime lastAttempt=DateTime.MinValue;
+    void ArmQuotaTimer(){
+        quotaTimer.Stop();
+        quotaTimer.Interval=(int)Math.Max(1,Math.Min(300000,Math.Ceiling((quota.Due-DateTime.UtcNow).TotalMilliseconds)));
+        quotaTimer.Start();
+    }
     void CheckIdentity(bool force=false){
         if(demo)return;
-        if(closing||starting||checkingIdentity)return;
+        if(closing||starting||quota.Reading)return;
         long stamp=Identity.Changed();
-        if(!force&&stamp==Identity.Stamp&&DateTime.UtcNow<nextIdentity)return;
+        if(!force&&stamp==Identity.Stamp&&DateTime.UtcNow<quota.Due)return;
         quotaTimer.Stop();
         if(stamp!=Identity.Stamp){
-            misses=0;
+            quota.Misses=0;
             if(Identity.Current!=null){Identity.Current=null;ReloadStats();PaintNow();}
         }
-        Identity.Stamp=stamp;lastAttempt=DateTime.UtcNow;
-        checkingIdentity=true;
+        Identity.Stamp=stamp;
+        quota.Start(DateTime.UtcNow);
         ThreadPool.QueueUserWorkItem(delegate{
             List<Profile> profiles=null;
             try{profiles=Identity.Read();}catch{}
             Post(delegate{
-                checkingIdentity=false;
-                if(Identity.Changed()!=stamp){CheckIdentity(true);return;}
                 var active=profiles==null?null:profiles.FirstOrDefault(p=>p.Current);
-                int seconds=Identity.NextCheck(active==null?null:active.Report,ref misses);
-                nextIdentity=DateTime.UtcNow.AddSeconds(seconds);
-                quotaTimer.Interval=seconds*1000;
-                quotaTimer.Start();
+                quota.Finish(DateTime.UtcNow,active==null?null:active.Report);
+                if(Identity.Changed()!=stamp){CheckIdentity(true);return;}
+                ArmQuotaTimer();
                 if(profiles==null&&Identity.Current==null)return;
                 Identity.Current=null;
                 if(profiles!=null&&profiles.Count>0){
@@ -237,7 +237,7 @@ class Bank : Form {
         if(writes.Count>=32)discover=true;
         if(!discover)writes.Add(path);
         // A Codex write can be the first sign that the desktop app started.
-        if(codex&&misses>0&&Identity.Current==null&&DateTime.UtcNow-lastAttempt>=TimeSpan.FromSeconds(12))CheckIdentity(true);
+        if(codex&&quota.Misses>0&&Identity.Current==null&&DateTime.UtcNow-quota.LastAttempt>=TimeSpan.FromSeconds(12))CheckIdentity(true);
         Debounce();
     }
     void Rescan(){discover=true;Debounce();}
@@ -267,8 +267,13 @@ class Bank : Form {
         busy=true;face.Loading=true;delay.Stop();
         ThreadPool.QueueUserWorkItem(delegate{
             int changed=0;Index n=ix;
-            try{n=batch==null?ix.Refresh(out changed):ix.RefreshWrites(batch,out changed);}catch(Exception e){Store.Error(e);n.Errors++;}
+            bool activity=false;
+            try{
+                n=batch==null?ix.Refresh(out changed):ix.RefreshWrites(batch,out changed);
+                activity=changed>0&&QuotaRefresh.UsageChanged(ix,n);
+            }catch(Exception e){Store.Error(e);n.Errors++;}
             Post(delegate{
+                if(activity&&quota.Activity(DateTime.UtcNow))ArmQuotaTimer();
                 bool update=FeedStamp()!=feedStamp||changed!=0||n.Files.Count!=ix.Files.Count||n.Errors!=ix.Errors||face.Checked.Date!=DateTime.Today||face.Checked.Hour!=DateTime.Now.Hour;
                 ix=n;busy=false;face.Loading=false;face.Checked=DateTime.Now;
                 if(update){
@@ -612,7 +617,7 @@ class Bank : Form {
             }
             if(!s.Big)Expand(source);else{Save();Play(5,old,null,source);}
             if(face.Quota!=null&&face.Quota.Provider=="Antigravity")SyncPanel();
-            if(face.Quota!=null&&face.Quota.Provider=="Codex"&&DateTime.UtcNow-lastAttempt>TimeSpan.FromSeconds(45))CheckIdentity(true);
+            if(face.Quota!=null&&face.Quota.Provider=="Codex"&&DateTime.UtcNow-quota.LastAttempt>TimeSpan.FromSeconds(30))CheckIdentity(true);
         }
         else if(hit>=0&&hit<=5){int old=s.Tab;s.Tab=hit;face.Page=0;Save();Play(5,old);}
         else if(hit==20||hit==21){

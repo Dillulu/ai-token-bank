@@ -56,12 +56,11 @@ public class Limits {
     }
     public string Provider{get{return (Key??"").StartsWith("Antigravity")?"Antigravity":(Key??"").StartsWith("Codex")?"Codex":Key;}}
     public bool Recent{get{return Latest>DateTime.UtcNow.AddMinutes(-10).Ticks;}}
-    public string Stamp{
-        get{
-            if(Latest<=0)return "No report";
-            var when=new DateTime(Latest,DateTimeKind.Utc).ToLocalTime();
-            return when.ToString(when.Date==DateTime.Today?"HH:mm":"MMM d, HH:mm");
-        }
+    public string Stamp{get{return ReportTime(false);}}
+    internal string ReportTime(bool seconds){
+        if(Latest<=0)return "No report";
+        var when=new DateTime(Latest,DateTimeKind.Utc).ToLocalTime();
+        return when.ToString((when.Date==DateTime.Today?"":"MMM d, ")+(seconds?"HH:mm:ss":"HH:mm"));
     }
     public static List<Limits> LoadExternal(string file){
         var valid=new List<Limits>();

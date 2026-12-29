@@ -1,8 +1,8 @@
 <h1 align="center">AI Token Bank</h1>
 <p align="center">See how many tokens you used today and how much quota you have left.</p>
 <p align="center">
-  <strong><a href="https://github.com/Dillulu/ai-token-bank/releases/download/v0.1.0-beta/AI-Token-Bank-Windows-x64.zip">Download for Windows 11 x64</a></strong> ·
-  <a href="https://github.com/Dillulu/ai-token-bank/releases/tag/v0.1.0-beta">Beta notes</a> ·
+  <strong><a href="https://github.com/Dillulu/ai-token-bank/releases/download/v0.1.1-beta/AI-Token-Bank-Windows-x64.zip">Download for Windows 11 x64</a></strong> ·
+  <a href="https://github.com/Dillulu/ai-token-bank/releases/tag/v0.1.1-beta">Beta notes</a> ·
   <a href="#provider-support">Providers</a> ·
   <a href="SECURITY.md">Privacy</a> ·
   <a href="LICENSE">MIT</a>
@@ -45,9 +45,9 @@ Right-click the widget or its tray icon to toggle <strong>Liquid Glass</strong>,
 ## Get started
 
 > [!IMPORTANT]
-> **v0.1.0-beta is unsigned on Windows.** You may see “Unknown publisher” or a SmartScreen warning. Check the download before running it. If you’re unsure, leave it closed and [review the source](#build-and-test).
+> **v0.1.1-beta is unsigned on Windows.** You may see “Unknown publisher” or a SmartScreen warning. Check the download before running it. If you’re unsure, leave it closed and [review the source](#build-and-test).
 
-1. Download the [portable ZIP](https://github.com/Dillulu/ai-token-bank/releases/download/v0.1.0-beta/AI-Token-Bank-Windows-x64.zip) and [SHA256SUMS.txt](https://github.com/Dillulu/ai-token-bank/releases/download/v0.1.0-beta/SHA256SUMS.txt).
+1. Download the [portable ZIP](https://github.com/Dillulu/ai-token-bank/releases/download/v0.1.1-beta/AI-Token-Bank-Windows-x64.zip) and [SHA256SUMS.txt](https://github.com/Dillulu/ai-token-bank/releases/download/v0.1.1-beta/SHA256SUMS.txt).
 2. Run this command in the download folder. Compare the full hash with the one in `SHA256SUMS.txt`. If they differ, stop.
    ```powershell
    Get-FileHash .\AI-Token-Bank-Windows-x64.zip -Algorithm SHA256
@@ -66,6 +66,8 @@ No installer, administrator access or API key is required. Drag the header to mo
 | Antigravity | Step counts from local transcripts and supported archives | The reader needs an accessible English Usage panel. Arrows browse model groups. Account identity is unavailable. |
 | Claude Code | Local assistant messages, including cache reads and writes | The optional [status-line adapter](Providers.txt) supplies reports. |
 | OpenCode | Local v1 and v2 SQLite records, including committed WAL pages | Local records don’t reveal a subscription quota. |
+
+**When does Codex refresh?** During active use, new token counts or quota reports trigger a check about every 30 seconds. After a quiet period, the next change prompts a check within a few seconds. With both limits available and no new activity, the widget checks every five minutes or near a reset. **Logs checked** shows when local files were last scanned. **Quota as of** shows the newest report for the selected account. Session and weekly readings can arrive separately.
 
 **Why is my quota blank?** A dash means the report is missing or expired. Codex retries automatically. If a session spans several logins, the widget hides conflicting reports it can detect. Use the arrows to browse saved reports and **Current** to return to the verified login. Browsing leaves your provider signed in to the same account. Check the report time on older accounts.
 

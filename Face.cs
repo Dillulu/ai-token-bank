@@ -482,7 +482,7 @@ class Face {
             Text(awaiting?"Token Bank will retry automatically.":l.Ambiguous?"Limits update when this account is active.":l.LocalOnly?"No cloud quota applies to these requests.":ag?"Quota updates when Usage is visible.":cc?"The optional status line adds limits.":"Check your provider for plan limits.",188,531,12,Soft,1,328,2);
         }
         Line(23,558,353,558,White,27);
-        Text(l.Latest>0?"Reported "+l.Stamp:l.LocalOnly?"Local usage":"Source settings",23,575,11.5f,White,1,220);
+        Text(l.Latest>0?"Quota as of "+l.ReportTime(true):l.LocalOnly?"Local usage":"Source settings",23,575,11.5f,White,1,220);
         string info=ag?(String.IsNullOrEmpty(SyncNote)?"Antigravity  ·  Usage panel":SyncNote):cc?"Claude Code  ·  Status line":l.LocalOnly?"No billing connection":"Based on local provider reports";
         if(l.Provider=="Codex")info=l.Mixed?"Codex  ·  Account + session":l.Ambiguous&&!l.Direct?"Waiting for an account report":l.Direct?"Codex  ·  Account quota":"Codex  ·  Session creator report";
         Text(info,23,592,10.8f,Dim,1,ag||cc||l.Provider=="Codex"?226:325);
@@ -618,7 +618,7 @@ class Face {
         g.Restore(saved);
         Line(23,609,353,609,"FFFFFF",25);
         if(A.Errors>0)Text(A.Errors+" read issues",23,627,11.5f,Amber,1);
-        else Text(Loading?"Refreshing…":"Updated "+Checked.ToString("HH:mm"),23,627,11.5f,Dim,1);
+        else Text(Loading?"Refreshing…":"Logs checked "+Checked.ToString("HH:mm:ss"),23,627,11.5f,Dim,1,145);
         string info=A.Sessions+(A.Sessions==1?" session":" sessions")+"  ·  "+A.Providers.Count+(A.Providers.Count==1?" source":" sources");
         Text(info,353,627,11.5f,Soft,1,219,1);
     }

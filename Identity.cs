@@ -13,6 +13,51 @@ public class Profile {
     public bool Current;
     public Limits Report;
 }
+// Owned by the widget UI thread. A burst of usage brings one scheduled
+// account read forward without turning every file write into a provider call.
+sealed class QuotaRefresh {
+    internal DateTime Due {get;private set;}
+    internal DateTime LastAttempt {get;private set;}
+    internal bool Reading {get;private set;}
+    internal int Misses;
+    bool pending;
+    internal void Start(DateTime now){
+        LastAttempt=now;
+        Reading=true;
+        pending=false;
+    }
+    internal void Finish(DateTime now,Limits report){
+        Reading=false;
+        Due=now.AddSeconds(Identity.NextCheck(report,ref Misses));
+        if(pending)Activity(now);
+        pending=false;
+    }
+    internal bool Activity(DateTime now){
+        if(Reading){pending=true;return false;}
+        if(Misses>0)return false;
+        // Allow a short settling period after an idle gap. A single final
+        // checkpoint must still be picked up even if no further writes arrive.
+        var target=LastAttempt.AddSeconds(30);
+        if(target<now.AddSeconds(2))target=now.AddSeconds(2);
+        if(target>=Due)return false;
+        Due=target;
+        return true;
+    }
+    internal static bool UsageChanged(Index before,Index after){
+        if(ReferenceEquals(before,after))return false;
+        foreach(var item in after.Files){
+            Session old;
+            var s=item.Value;
+            if(s==null||s.Kind!="Codex")continue;
+            before.Files.TryGetValue(item.Key,out old);
+            if(ReferenceEquals(old,s))continue;
+            long tokens=s.Last==null?0:s.Last.Total;
+            long previous=old==null||old.Last==null?0:old.Last.Total;
+            if(tokens!=previous||s.Rate!=null&&s.Rate.Latest>(old==null||old.Rate==null?0:old.Rate.Latest))return true;
+        }
+        return false;
+    }
+}
 static class Identity {
     public static Dictionary<string,Profile> Known=new Dictionary<string,Profile>();
     public static string Current=null;
