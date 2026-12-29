@@ -631,8 +631,19 @@ class Face {
             g.SmoothingMode=SmoothingMode.AntiAlias;g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;
             for(int i=9;i>=1;i--)Rect(-i*.8f,-i*.55f,W+i*1.6f,h+i*1.55f,26+i,"000000",i>5?4:9);
             using(var outline=Box(0,0,W,h,27)){
-                if(!Solid)g.DrawImage(Lens.Layer(W,h,Scale),new RectangleF(0,0,W,h));
-                else using(var b=new SolidBrush(C("18181E")))g.FillPath(b,outline);
+                if(Solid){
+                    using(var b=new SolidBrush(C("18181E")))g.FillPath(b,outline);
+                }else if(S.StaticRefraction&&Lens.HasWallpaper){
+                    g.DrawImage(Lens.Layer(W,h,Scale),new RectangleF(0,0,W,h));
+                }else{
+                    // The layered window keeps its alpha. Windows composites each
+                    // wallpaper frame under it without an app-side capture loop.
+                    using(var tint=new LinearGradientBrush(new PointF(0,-1),new PointF(0,h+1),
+                        C("12141F",150),C("0C0E18",167)))g.FillPath(tint,outline);
+                    using(var rim=new LinearGradientBrush(new PointF(0,-1),new PointF(0,h+1),
+                        C("FFFFFF",32),C("CADEF9",9)))
+                    using(var pen=new Pen(rim,5){Alignment=PenAlignment.Inset})g.DrawPath(pen,outline);
+                }
                 var state=g.Save();g.SetClip(outline);
                 if(!Solid){
                     Glow(32,0,240,142,"FFE4D1",27);

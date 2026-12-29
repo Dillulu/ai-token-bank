@@ -7,7 +7,7 @@ public class Settings {
     public bool Big,Top,Placed,Hidden;
     public int X,Y,Tab;
     public string Monitor,Period="All time";
-    public bool Solid,HideEmails;
+    public bool Solid,HideEmails,StaticRefraction;
     public string SelectedQuota;
     public bool FollowLatest=true;
     public static string PeriodName(string p){return PeriodName(p,DateTime.Today);}

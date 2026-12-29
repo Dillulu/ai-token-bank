@@ -1,5 +1,7 @@
 ﻿# QA handoff
 
+With Liquid Glass on and Static wallpaper refraction off, play and pause a live wallpaper behind the idle widget. Check both sizes and move across displays. No lock-screen preview should appear. Toggle static refraction on a still wallpaper and back. Check solid mode and Windows High Contrast stay opaque. Hide email addresses before sharing screenshots.
+
 Use the source ZIP in a fresh Windows 11 x64 directory. Keep real accounts and the live app folder out of the test. Start with the offline steps. Never include desktop screenshots, account data, personal folders or log excerpts in a report.
 
 ## Automated checks

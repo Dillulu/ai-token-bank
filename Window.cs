@@ -205,6 +205,11 @@ class Bank : Form {
         Item(actions,"Desktop",()=>Pin(false),!s.Top);
         Item(actions,"Always on top",()=>Pin(true),s.Top);
         Item(actions,"Liquid Glass",()=>{s.Solid=!s.Solid;PrepareGlass();Save();PaintNow();},!s.Solid&&!face.HighContrast);
+        if(!s.Solid&&!face.HighContrast)
+            Item(actions,"Static wallpaper refraction",()=>{
+                s.StaticRefraction=!s.StaticRefraction;
+                PrepareGlass();Save();PaintNow();
+            },s.StaticRefraction);
         Item(actions,"Move to top right",()=>{s.Placed=false;Place();Remember();});
         if(!demo)Item(actions,"Start with Windows",ToggleStartup,Startup.Enabled(Application.ExecutablePath));
         actions.Items.Add(new ToolStripSeparator());
@@ -387,16 +392,23 @@ class Bank : Form {
     Glass pendingGlass;
     void PrepareGlass(){
         int version=Interlocked.Increment(ref glassGeneration);
-        if(closing||s.Solid||face.HighContrast)return;
+        if(closing)return;
+        if(s.Solid||face.HighContrast||!s.StaticRefraction){
+            if(face.Lens.HasWallpaper)face.Lens.Dispose();
+            return;
+        }
         float scale=face.Scale;
         string previous=face.Lens.PreparedStamp(scale);
         var next=new Glass{TestPath=face.Lens.TestPath,Origin=face.Lens.Origin,ScreenArea=face.Lens.ScreenArea};
         ThreadPool.QueueUserWorkItem(delegate{
             try{
                 if(!next.Refresh(previous)){next.Dispose();return;}
-                next.Layer(Face.W,Face.Small,scale);
-                if(version!=Volatile.Read(ref glassGeneration)){next.Dispose();return;}
-                next.Layer(Face.W,Face.Large,scale);next.AsyncOnly=true;
+                if(next.HasWallpaper){
+                    next.Layer(Face.W,Face.Small,scale);
+                    if(version!=Volatile.Read(ref glassGeneration)){next.Dispose();return;}
+                    next.Layer(Face.W,Face.Large,scale);
+                }
+                next.AsyncOnly=true;
             }catch(Exception e){next.Dispose();Store.Error(e);return;}
             lock(glassLock){
                 if(closing||version!=glassGeneration){next.Dispose();return;}

@@ -9,6 +9,45 @@ static class FaceChecks {
     static void Check(bool ok,string label){
         if(!ok)throw new InvalidOperationException("Face regression: "+label);
     }
+    static void CheckGlass(){
+        var view=new Face{S=new Settings(),A=new Stats(new Index(),"All time"),Loading=false};
+        using(view.Lens){
+            view.Lens.TestPath=Demo.Backdrop();
+            Check(view.Lens.Refresh(),"load synthetic static wallpaper");
+            foreach(float scale in new[]{1f,1.25f,1.5f,2f}){
+                view.Scale=scale;
+                foreach(bool big in new[]{false,true}){
+                    view.S.Big=big;
+                    using(var frame=view.Render()){
+                        int x=(int)((Face.Pad+10)*scale),y=(int)((Face.Pad+110)*scale);
+                        int alpha=frame.GetPixel(x,y).A;
+                        Check(alpha>=140&&alpha<=195,"live glass must transmit the actual background");
+                        Check(frame.GetPixel(0,0).A==0,"transparent outer corner");
+                        using(var background=new Bitmap(frame.Width,frame.Height))
+                        using(var g=Graphics.FromImage(background)){
+                            g.Clear(Color.Red);g.DrawImageUnscaled(frame,0,0);
+                            var first=background.GetPixel(x,y);
+                            g.Clear(Color.Blue);g.DrawImageUnscaled(frame,0,0);
+                            var second=background.GetPixel(x,y);
+                            Check(first.R-second.R>=60&&second.B-first.B>=60,"same frame follows moving desktop");
+                        }
+                    }
+                }
+            }
+            view.Scale=1;
+            view.S.StaticRefraction=true;
+            using(var frame=view.Render())Check(frame.GetPixel(20,120).A>225,"static refraction opt-in");
+            view.S.StaticRefraction=false;
+            using(var frame=view.Render())Check(frame.GetPixel(20,120).A<=195,"ignore cached lens on toggle");
+            view.S.StaticRefraction=true;view.Lens.TestPath=Path.Combine(Store.Dir,"missing.png");
+            Check(view.Lens.Refresh()&&!view.Lens.HasWallpaper,"drop missing wallpaper");
+            using(var frame=view.Render())Check(frame.GetPixel(20,120).A<=195,"missing image falls back to live");
+            view.S.Solid=true;
+            using(var frame=view.Render())Check(frame.GetPixel(20,120).A==255,"solid glass off");
+            view.S.Solid=false;view.S.StaticRefraction=false;view.HighContrast=true;
+            using(var frame=view.Render())Check(frame.GetPixel(20,120).A==255,"high contrast stays opaque");
+        }
+    }
     public static void RunSuite(){
         string home=Store.Home,dir=Store.Dir;
         var culture=Thread.CurrentThread.CurrentCulture;
@@ -27,6 +66,9 @@ static class FaceChecks {
                 if(t>=.17f)Check(grow==275,"unit clears incoming digits");
                 if(t<=.38f)Check(shrink==275,"unit clears outgoing digits");
             }
+            Demo.Isolate();
+            try{CheckGlass();}finally{Demo.Cleanup();}
+            Store.Home=Store.Dir=Path.Combine(Path.GetTempPath(),"TokenBank-Face-"+Guid.NewGuid().ToString("N"));
             var view=new Face{
                 S=new Settings{Period=null,Big=true,Tab=1,Solid=true},
                 A=new Stats(new Index(),"All time"),Checked=DateTime.Now,Loading=false

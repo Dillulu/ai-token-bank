@@ -6,7 +6,7 @@ TokenBank.exe runs as the signed-in Windows user. It reads supported session fil
 
 The widget uses the Codex login file's modification time to notice changes. It requests account metadata and usage from the supported, installed Codex app server. The server may use its own authenticated network connection. The widget does not ask you for API keys. ProviderSync.exe can read the Antigravity Usage panel through Windows accessibility APIs. Its optional Claude adapter reads JSON on standard input. Never send it a real payload for a public test.
 
-Liquid Glass uses a locally cached wallpaper image. It does not capture the screen. Hide email addresses affects the display only. Usage, model names, plans, wallpaper colors and timestamps may still identify someone.
+Liquid Glass shows whatever is behind the widget, including other windows when Always on top is enabled. Only optional static refraction reads a local wallpaper file. Neither mode captures the screen. Hide email addresses affects the display only. Usage, model names, plans, wallpaper colors and timestamps may still identify someone.
 
 ## Local data
 

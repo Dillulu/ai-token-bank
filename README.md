@@ -1,8 +1,8 @@
 <h1 align="center">AI Token Bank</h1>
 <p align="center">See how many tokens you used today and how much quota you have left.</p>
 <p align="center">
-  <strong><a href="https://github.com/Dillulu/ai-token-bank/releases/download/v0.1.1-beta/AI-Token-Bank-Windows-x64.zip">Download for Windows 11 x64</a></strong> ·
-  <a href="https://github.com/Dillulu/ai-token-bank/releases/tag/v0.1.1-beta">Beta notes</a> ·
+  <strong><a href="https://github.com/Dillulu/ai-token-bank/releases/download/v0.1.2-beta/AI-Token-Bank-Windows-x64.zip">Download for Windows 11 x64</a></strong> ·
+  <a href="https://github.com/Dillulu/ai-token-bank/releases/tag/v0.1.2-beta">Beta notes</a> ·
   <a href="#provider-support">Providers</a> ·
   <a href="SECURITY.md">Privacy</a> ·
   <a href="LICENSE">MIT</a>
@@ -40,14 +40,16 @@ These screenshots come from the Windows app’s demo mode. All accounts, usage f
 </p>
 
 Right-click the widget or its tray icon to toggle <strong>Liquid Glass</strong>, hide email addresses or keep the widget on top.
+
+Liquid Glass shows the moving desktop directly. Leave **Static wallpaper refraction** off for live wallpapers. Turn it on for the still-image effect shown above.
 </details>
 
 ## Get started
 
 > [!IMPORTANT]
-> **v0.1.1-beta is unsigned on Windows.** You may see “Unknown publisher” or a SmartScreen warning. Check the download before running it. If you’re unsure, leave it closed and [review the source](#build-and-test).
+> **v0.1.2-beta is unsigned on Windows.** You may see “Unknown publisher” or a SmartScreen warning. Check the download before running it. If you’re unsure, leave it closed and [review the source](#build-and-test).
 
-1. Download the [portable ZIP](https://github.com/Dillulu/ai-token-bank/releases/download/v0.1.1-beta/AI-Token-Bank-Windows-x64.zip) and [SHA256SUMS.txt](https://github.com/Dillulu/ai-token-bank/releases/download/v0.1.1-beta/SHA256SUMS.txt).
+1. Download the [portable ZIP](https://github.com/Dillulu/ai-token-bank/releases/download/v0.1.2-beta/AI-Token-Bank-Windows-x64.zip) and [SHA256SUMS.txt](https://github.com/Dillulu/ai-token-bank/releases/download/v0.1.2-beta/SHA256SUMS.txt).
 2. Run this command in the download folder. Compare the full hash with the one in `SHA256SUMS.txt`. If they differ, stop.
    ```powershell
    Get-FileHash .\AI-Token-Bank-Windows-x64.zip -Algorithm SHA256

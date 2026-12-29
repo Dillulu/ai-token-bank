@@ -3,7 +3,6 @@ using System.IO;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
-using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Collections.Generic;
 using Microsoft.Win32;
@@ -15,6 +14,7 @@ sealed class Glass : IDisposable {
     public Point Origin=new Point(2156,28);
     public string TestPath=null;
     public bool AsyncOnly=false;
+    public bool HasWallpaper{get{return map!=null;}}
     public string PreparedStamp(float scale){
         return prevScale==scale&&prev==Origin&&area==ScreenArea&&small!=null&&large!=null?stamp:null;
     }
@@ -24,12 +24,7 @@ sealed class Glass : IDisposable {
     Point prev;
     Rectangle area;
     static string Source(){
-        var engines=Process.GetProcessesByName("wallpaper64");
-        bool animated=engines.Length>0;
-        foreach(var e in engines)e.Dispose();
         string themes=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),@"Microsoft\Windows\Themes");
-        string preview=Path.Combine(themes,"WallpaperEngineLockOverride.jpg");
-        if(animated&&File.Exists(preview))return preview;
         var wall=Path.Combine(themes,"TranscodedWallpaper");
         if(File.Exists(wall))return wall;
         var path=Registry.GetValue(@"HKEY_CURRENT_USER\Control Panel\Desktop","WallPaper","") as string;
@@ -56,7 +51,7 @@ sealed class Glass : IDisposable {
                 }
             }
             stamp=mark;return true;
-        }catch{Clear();return false;}
+        }catch{Dispose();stamp=null;return true;}
     }
     void Clear(){if(small!=null)small.Dispose();if(large!=null)large.Dispose();small=large=null;}
     public void Dispose(){Clear();if(map!=null)map.Dispose();map=null;}

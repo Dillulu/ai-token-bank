@@ -96,7 +96,9 @@ static class Demo {
         if(!Store.SafePath(target))throw new IOException("Invalid preview directory");
         Directory.CreateDirectory(target);
         var face=new Face{A=new Stats(Create(),"All time"),S=new Settings(),Loading=false,Checked=DateTime.Now};
-        face.Lens.TestPath=Backdrop();face.Lens.Refresh();
+        face.S.StaticRefraction=!Flag("live");
+        face.Lens.TestPath=Backdrop();
+        if(face.S.StaticRefraction)face.Lens.Refresh();
         try{
             Action<string> save=delegate(string name){
                 string file=Path.Combine(target,name+".png");

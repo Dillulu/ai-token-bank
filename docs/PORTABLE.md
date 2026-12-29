@@ -1,6 +1,6 @@
-# AI Token Bank · Windows 11 x64 · v0.1.1-beta
+# AI Token Bank · Windows 11 x64 · v0.1.2-beta
 
-This portable beta is unsigned. Windows may show “Unknown publisher” or a SmartScreen warning. Compare the ZIP’s SHA-256 with [the release checksum](https://github.com/Dillulu/ai-token-bank/releases/download/v0.1.1-beta/SHA256SUMS.txt) before opening the app. Stop if they differ.
+This portable beta is unsigned. Windows may show “Unknown publisher” or a SmartScreen warning. Compare the ZIP’s SHA-256 with [SHA256SUMS.txt](https://github.com/Dillulu/ai-token-bank/releases/download/v0.1.2-beta/SHA256SUMS.txt) before opening the app. Stop if they differ.
 
 ```powershell
 Get-FileHash .\AI-Token-Bank-Windows-x64.zip -Algorithm SHA256
@@ -14,4 +14,4 @@ Extract the entire ZIP and open TokenBank.exe. Keep ProviderSync.exe and Provide
 - Right-click the widget or tray icon to change appearance, hide email addresses, refresh or enable startup.
 - Before moving or removing the folder, disable Start with Windows and choose Quit. Deleting the folder leaves the local cache in place. See [local data](SECURITY.md#local-data).
 
-[View the screenshots, provider guide and source](https://github.com/Dillulu/ai-token-bank/tree/v0.1.1-beta). Keep real account screenshots and logs private.
+For live wallpapers, enable Liquid Glass and leave Static wallpaper refraction off. Windows High Contrast forces a solid background. Keep real account screenshots and logs private.
