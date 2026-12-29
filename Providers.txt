@@ -1,0 +1,63 @@
+﻿AI Token Bank | Provider details
+
+Launch TokenBank.exe. There is no sign-up. Sessions are read from local files.
+Click a provider for its limits. Arrows browse saved reports. They never
+switch the signed-in account. Select Current to return to the active login.
+A dash means the report is missing or has expired.
+
+CODEX
+Keep the Microsoft Store Codex desktop app running for automatic identity
+detection. When supported, the bundled Codex app server supplies the login,
+plan, and account quota. It may contact Codex for usage. Token Bank does
+not receive login secrets. The widget watches the login file's modification
+time only. Refresh now checks the login again. A mint dot and Current mark
+the confirmed login. Personal and workspace sessions are kept separate.
+Only verified emails appear. Other accounts get local numbers until known.
+Use Hide email addresses before sharing your screen. Saved identities and
+account snapshots are protected with Windows DPAPI for the current user.
+
+Usage totals belong to the original session creator. If a session continued
+under a different login, its logs may not identify the payer for each turn.
+Account quota comes from Codex when available. Session reports are a
+fallback. Each window uses the freshest valid reading available. Conflicting
+session windows are hidden. A newer plan can replace an older one. Inactive
+accounts show saved readings. The widget does not predict a refill.
+
+ANTIGRAVITY
+Tokens are automatic. The optional reader checks for an accessible English
+Usage panel in the foreground Antigravity app about once a minute and on
+provider selection. It does not navigate or refresh the panel. The displayed
+time is when the panel was read. Reset times from countdowns are approximate.
+Gemini and Claude & GPT are model groups for the displayed panel, not logins.
+When the panel is unavailable, the last reading expires at reset, or after an
+hour if no reset was supplied. Refresh in Settings > Usage and choose Sync
+now for an immediate update. No panel is needed for token tracking.
+
+CLAUDE CODE
+Token tracking is automatic. Quotas are optional. If your existing status
+line already supplies this widget with rate_limits, no change is needed.
+Otherwise the optional adapter can be used as a Claude Code status line
+command. In the example below, replace the example path with the absolute
+path of ProviderSync.exe. Preserve any existing settings and custom status
+line. A custom script can also send the original status JSON on standard
+input to ProviderSync.exe claude and keep its own display.
+
+{
+  "statusLine": {
+    "type": "command",
+    "command": "\"C:/Tools/AI-Token-Bank/ProviderSync.exe\" claude"
+  }
+}
+
+Only five_hour and seven_day percentages and reset timestamps are saved.
+The adapter does not install itself or edit Claude settings. If no limits
+are supplied, no percentage is inferred. https://code.claude.com/docs/en/statusline
+
+OPENCODE
+The widget checks local SQLite v1 and v2 data. Model counters do not
+establish a subscription quota. LM Studio and Ollama activity is labeled
+local when all measured sessions identify a local backend. Forks count only
+dated child messages. Without enough timestamps to separate copied history,
+some fork usage may be missing.
+
+Do not distribute your data folder, account cache or real screenshots.
