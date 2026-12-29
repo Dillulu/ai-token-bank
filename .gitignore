@@ -8,6 +8,7 @@
 /.github/*
 !/.github/workflows/
 /.github/workflows/*
+!/docs/launch.webp
 !/docs/screenshots/
 /docs/screenshots/*
 !/.github/workflows/windows.yml

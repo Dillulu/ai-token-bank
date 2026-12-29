@@ -1,11 +1,22 @@
 <h1 align="center">AI Token Bank</h1>
 <p align="center">See how many tokens you used today and how much quota you have left.</p>
 <p align="center">
+  <a href="https://github.com/Dillulu/ai-token-bank/releases"><img src="https://img.shields.io/github/downloads/Dillulu/ai-token-bank/AI-Token-Bank-Windows-x64.zip?displayAssetName=false&amp;label=Windows%20downloads&amp;color=ff914d" alt="Windows ZIP downloads across all releases"></a>
+  <a href="https://github.com/Dillulu/ai-token-bank/releases/tag/v0.1.2-beta"><img src="https://img.shields.io/github/v/release/Dillulu/ai-token-bank?include_prereleases&amp;label=release&amp;color=789bf5" alt="Latest release including betas"></a>
+  <a href="https://github.com/Dillulu/ai-token-bank/actions/workflows/windows.yml"><img src="https://img.shields.io/github/actions/workflow/status/Dillulu/ai-token-bank/windows.yml?branch=main&amp;label=Windows%20build" alt="Windows build status"></a>
+  <a href="https://github.com/Dillulu/ai-token-bank/stargazers"><img src="https://img.shields.io/github/stars/Dillulu/ai-token-bank?style=flat&amp;color=ffbd65" alt="GitHub stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Dillulu/ai-token-bank?color=75c8ad" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Dillulu/ai-token-bank/main/docs/launch.webp" width="756" alt="AI Token Bank launch reel showing daily token use and remaining session and weekly quotas">
+</p>
+
+<p align="center">
   <strong><a href="https://github.com/Dillulu/ai-token-bank/releases/download/v0.1.2-beta/AI-Token-Bank-Windows-x64.zip">Download for Windows 11 x64</a></strong> ·
   <a href="https://github.com/Dillulu/ai-token-bank/releases/tag/v0.1.2-beta">Beta notes</a> ·
   <a href="#provider-support">Providers</a> ·
-  <a href="SECURITY.md">Privacy</a> ·
-  <a href="LICENSE">MIT</a>
+  <a href="SECURITY.md">Privacy</a>
 </p>
 
 <p align="center">
